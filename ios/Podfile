@@ -14,9 +14,14 @@ if linkage != nil
   use_frameworks! :linkage => linkage.to_sym
 end
 
+target 'CTNotification' do
+  pod 'CTNotificationService'
+  pod 'clevertap-react-native', :path => '../node_modules/clevertap-react-native'
+end
+
 target 'AwesomeTestRN' do
   config = use_native_modules!
-
+  pod 'clevertap-react-native', :path => '../node_modules/clevertap-react-native'
   use_react_native!(
     :path => config[:reactNativePath],
     # An absolute path to your application root.
